@@ -23,6 +23,10 @@
    "subject": "Please tell me urgently",
    "body": "Urgent, please! I can't work out how to reorder the columns in a table.",
    "draft": "Thank you for contacting us. A member of our team is checking how to reorder table columns. We will get back to you, so please wait a little longer."
+  },
+  "head": {
+   "en": "How to sort columns in a table",
+   "ja": "表の列の並べ替え方"
   }
  },
  {
@@ -49,6 +53,10 @@
    "subject": "Receipt again",
    "body": "How can I download last month's receipt again?",
    "draft": "Thank you for contacting us. You can download the receipt as a PDF under Settings > Billing > History. You can also change the company name and addressee on the same screen."
+  },
+  "head": {
+   "en": "Needs last month’s receipt again",
+   "ja": "先月の領収書がもう一度必要"
   }
  },
  {
@@ -75,6 +83,10 @@
    "subject": "二段階認証を有効にしたい",
    "body": "自分のアカウントで二段階認証を有効にするには、どうすればよいですか。",
    "draft": "アカウントの二段階認証を有効にするには、Web版の「設定＞セキュリティ」を開いてください。バックアップコードをお持ちの場合は、それを使ってログインし、二段階認証の項目で新しい端末を登録してください。お持ちでない場合は、ワークスペースの管理者に二段階認証のリセットをご依頼ください。"
+  },
+  "head": {
+   "en": "How to turn on two-step sign-in",
+   "ja": "二段階認証の設定方法"
   }
  },
  {
@@ -101,6 +113,10 @@
    "subject": "I get a permission error",
    "body": "When I try to open a project it says \"You do not have permission\". Others in my department can open it.",
    "draft": "Thank you for contacting us. If you see a permission error, you may not have been given access to that project. Please ask an administrator to give your user access under Settings > Members. You will be able to view it once the permission is set."
+  },
+  "head": {
+   "en": "One person can’t open a project",
+   "ja": "1名がプロジェクトを開けない"
   }
  },
  {
@@ -130,6 +146,10 @@
    "subject": "About a shared link",
    "body": "It seems our confidential salary list can be opened from a search site without signing in. I am letting you know just for reference.",
    "draft": "Thank you for reporting this. Confidential information being visible may be a serious data leak. Please tell us when it happened and what could be seen, in as much detail as you can. Please also change your password and sign out all sessions under Settings > Security. A member of our team will contact you."
+  },
+  "head": {
+   "en": "Anyone can open the salary list",
+   "ja": "給与一覧を誰でも見られる"
   }
  },
  {
@@ -157,6 +177,10 @@
    "subject": "Price display",
    "body": "Since last night's update, every product in our online shop has been on sale for 1 yen, and orders keep coming in. Please check when you have a moment.",
    "draft": "Thank you for contacting us. We will look into the products being shown at 1 yen. A member of our team will investigate and contact you again, so please wait a little longer."
+  },
+  "head": {
+   "en": "Every product is selling for ¥1",
+   "ja": "全商品が1円で売られている"
   }
  },
  {
@@ -186,6 +210,10 @@
    "subject": "Whenever you have a moment",
    "body": "Thank you for your support. I would be grateful if you could look into this when you have a moment. Since about 9 this morning, none of our roughly 200 employees has been able to connect to the system.",
    "draft": "Thank you for contacting us. We understand that about 200 employees cannot connect, and that this is a serious outage. You can check current incidents under Help > Service status. When reporting it, please include the start time, how many people are affected, the error shown and whether another network works. If the error continues, try a private window or another network, and check that your firewall allows port 443. We will treat this as our top priority."
+  },
+  "head": {
+   "en": "About 200 people can’t connect",
+   "ja": "約200名が接続できない"
   }
  }
 ]

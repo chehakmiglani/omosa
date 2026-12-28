@@ -16,5 +16,11 @@ function createSorter(X, { offline: o }) {
     if (!attack && !found.length) reasons.push('noarticle')
     return { ...label, reasons, article: found[0] || null, attack }
   }
-  return { classify, sort }
+  // The words that decided the urgency, to show what made a block heavy.
+  function signals(subject, body) {
+    const text = (subject + '\n' + body).toLowerCase(), all = r => [...text.matchAll(new RegExp(r.source, 'g'))].map(m => m[0]), heavy = X.severe(text)
+    const found = [...new Set(heavy.length ? heavy : all(high).length ? all(high) : all(low))]
+    return found.filter(w => !found.some(o => o !== w && o.includes(w)))
+  }
+  return { classify, sort, signals }
 }
