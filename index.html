@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Omosa（重さ）: 重大な問い合わせを埋もれさせない受信箱</title>
-<meta name="description" content="口調ではなく実際の影響で問い合わせを並べ替えるサポート窓口。判定の流れ、攻撃試験、AIの間違いまで公開。日本語・英語対応。">
+<title>Omosa（重さ）: 本当に困っている人から対応できる受信箱</title>
+<meta name="description" content="会社に届く問い合わせをAIが読み、被害の大きい順に並べ替えるツール。遠慮がちに書かれた緊急の連絡も見逃しません。日本語・英語対応。">
 <meta property="og:title" content="Omosa（重さ）">
-<meta property="og:description" content="重大な問い合わせを、埋もれさせない。判定の流れと試験結果をすべて公開。">
+<meta property="og:description" content="本当に困っている人から、先に対応できる。">
 <meta property="og:image" content="https://chehakmiglani.github.io/omosa/preview.jpg">
 <meta property="og:url" content="https://chehakmiglani.github.io/omosa/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312181c'/%3E%3Ccircle cx='9' cy='23' r='4' fill='%23f6f8f8'/%3E%3Ccircle cx='23' cy='9' r='5' fill='%23e5483f'/%3E%3Cpath d='M11 20L20 12' stroke='%23e5483f' stroke-width='2.5'/%3E%3C/svg%3E">
@@ -26,6 +26,11 @@ header { border-bottom:1px solid var(--line) } header .wrap { display:flex; flex
 nav { display:flex; flex-wrap:wrap; gap:0 24px } nav a { font-size:15px; text-decoration:none; padding:10px 0 } nav a:hover { text-decoration:underline; text-underline-offset:5px }
 #lang { font-size:15px; min-height:44px; border:0; background:none; text-decoration:underline; text-underline-offset:4px; padding:0 2px }
 .hero { display:flex; flex-wrap:wrap; gap:18px 60px; align-items:flex-end; padding-block:44px 30px } .hero h1 { flex:1 1 520px } .hero p { flex:1 1 380px; max-width:33em; font-size:17px; line-height:1.9 }
+.cmp { display:grid; grid-template-columns:5fr 7fr; gap:20px } .col { background:#fff; border:1px solid var(--line); border-radius:6px; padding:18px 0 6px; overflow:hidden } .col h2 { font-size:20px; padding-inline:18px } .col .sub { padding:0 18px 12px } .om { border:2px solid var(--ink) }
+.col button { display:grid; grid-template-columns:28px 1fr auto; gap:0 10px; align-items:center; width:100%; min-height:62px; padding:9px 18px; border:0; border-top:1px solid var(--line); background:none; text-align:left } .col button:hover { background:#f1f5f6 } .col i { font-style:normal; color:var(--mut) } .col b { font-weight:400 } .col span { font-size:14px; color:var(--mut) } .om b { font-weight:700 } .om .tag { color:var(--ink) } .col small { grid-column:2/-1; font-size:14px; color:var(--mut) } .col em { font-style:normal; font-weight:700; color:#b3261e; margin-left:12px; white-space:nowrap }
+.col .hot { box-shadow:inset 5px 0 0 var(--red) } .col [aria-pressed=true], .col [aria-pressed=true]:hover { background:#fdeceb } .col button:focus-visible { outline-offset:-3px }
+.point { font-size:18px; line-height:1.9; font-weight:700; margin-top:20px; max-width:50em }
+#better-h { margin-top:60px; scroll-margin-top:20px } #better { width:100%; border-collapse:collapse; margin:16px 0 64px } #better th, #better td { text-align:left; padding:15px 18px; border-bottom:1px solid var(--line); vertical-align:top } #better thead th { font-size:15px; padding-block:8px } #better tbody th { width:22%; padding-left:0 } #better td:nth-child(2) { width:36%; color:var(--mut) } #better tbody td:last-child { background:#e4eff2; font-weight:700 } #better thead th:last-child { background:var(--teal); color:#fff }
 .card { background:#fff; border:1px solid var(--line); border-radius:6px; padding:22px clamp(14px,2.2vw,28px) }
 .ch { display:flex; flex-wrap:wrap; gap:4px 26px; align-items:center } .ch h2 { font-size:20px; margin-right:auto } .ch span { font-size:15px } .ch i { display:inline-block; width:13px; height:13px; border-radius:50%; margin-right:7px; background:var(--red) } .ch i.n { background:#fff; border:2px solid #7d8a92 }
 .sub { font-size:15px; color:var(--mut) }
@@ -63,15 +68,21 @@ pre { font:400 13px/1.8 var(--mono); background:#0f1317; color:#e6ecef; border-r
 footer { background:var(--ink); color:#e8edf1; padding-block:26px } footer .wrap { display:flex; flex-wrap:wrap; gap:8px 34px } footer a { padding:6px 0 } footer p { padding:6px 0; margin-left:auto }
 @media (max-width:1180px) { .row { grid-template-columns:1fr 1fr } .row h4 { grid-column:1/-1; font-weight:700 } .row.head { display:none } .cap { display:block; font-size:14px; color:var(--mut) } }
 @media (max-width:960px) { .body { grid-template-columns:1fr } #steps { border:0 } .right { order:-1 } #steps #panel { padding:16px 20px 24px } .attacks, .two { grid-template-columns:minmax(0,1fr) } #stats { grid-template-columns:1fr 1fr } #layers { grid-template-columns:repeat(3,1fr) } #layers li { border-top:1px solid #47707c } #facts { grid-template-columns:1fr } }
-@media (max-width:760px) { .hero { padding-block:28px 22px } #chart { max-width:420px; margin-inline:auto } #layers { grid-template-columns:1fr } #layers li { border-left:0 } #panel dl { grid-template-columns:1fr } #panel dd { border:0; padding-top:0 } .mail { padding:16px 20px } nav { order:3; width:100% } .ask .btn { flex:1 1 100% } .cells { max-width:120px } #later .cells { max-width:144px } footer p { margin:0 } }
+@media (max-width:760px) { .cmp { grid-template-columns:minmax(0,1fr) } #better thead { display:none } #better, #better tbody, #better tr, #better th, #better td { display:block; width:auto !important } #better tbody th { border:0; padding:18px 0 4px; font-size:18px } #better td { padding:10px 14px; border:0 } #better td::before { content:attr(data-h); display:block; font-size:14px; font-weight:400; color:var(--mut) } #better td:nth-child(2) { background:#fff } .hero { padding-block:28px 22px } #chart { max-width:420px; margin-inline:auto } #layers { grid-template-columns:1fr } #layers li { border-left:0 } #panel dl { grid-template-columns:1fr } #panel dd { border:0; padding-top:0 } .mail { padding:16px 20px } nav { order:3; width:100% } .ask .btn { flex:1 1 100% } .cells { max-width:120px } #later .cells { max-width:144px } footer p { margin:0 } }
 @media (max-width:420px) { #stats { grid-template-columns:1fr } }
+h1, h2 { text-wrap:balance }
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="./">Omosa <span lang="ja">重さ</span></a><nav><a href="#impact" data-t="n1"></a><a href="#how" data-t="n2"></a><a href="#attacks" data-t="n3"></a><a href="#limits" data-t="n4"></a></nav><button id="lang" data-t="other"></button></div></header>
+<header><div class="wrap"><a class="logo" href="./">Omosa <span lang="ja">重さ</span></a><nav><a href="#better-h" data-t="n1"></a><a href="#how" data-t="n2"></a><a href="#attacks" data-t="n3"></a><a href="#limits" data-t="n4"></a></nav><button id="lang" data-t="other"></button></div></header>
 <main>
-<section id="impact" class="wrap">
+<section class="wrap">
   <div class="hero"><h1 data-t="h1"></h1><p data-t="lead"></p></div>
+  <div class="cmp"><div class="col"><h2 data-t="before"></h2><p class="sub" data-t="beforeS"></p><ol id="before"></ol></div><div class="col om"><h2 data-t="after"></h2><p class="sub" data-t="afterS"></p><ol id="after"></ol></div></div>
+  <p class="point" data-t="point"></p><p class="sub" data-t="boxN"></p>
+  <h2 id="better-h" data-t="bT"></h2><table id="better"></table>
+</section>
+<section id="impact" class="wrap">
   <div class="card"><div class="ch"><h2 data-t="cT"></h2><span><i></i><span data-t="kS"></span></span><span><i class="n"></i><span data-t="kN"></span></span></div><p class="sub" id="side"></p>
     <svg id="chart" viewBox="0 22 1182 362" role="img" tabindex="0"></svg>
     <div class="under"><p id="read" role="status"></p><button class="btn" id="again" data-t="again"></button></div><p class="sub" data-t="cN" style="margin-top:8px"></p>

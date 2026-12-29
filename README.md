@@ -1,10 +1,11 @@
 # Omosa（重さ）
 
-A support inbox that sorts messages by the real harm, not by the tone, so a politely worded emergency does not get buried. Japanese and English.
+A tool for customer support teams. An AI reads every message a company receives and puts the most harmful problem at the top, even when the customer writes politely. Japanese and English.
 
 **Try it: https://chehakmiglani.github.io/omosa/**
 
-- **Impact:** 30 test messages before and after sorting. All 16 serious ones land in the first 17 places, whatever order they arrive in.
+- **Before and after:** the same 7 messages in an ordinary inbox and in Omosa.
+- **Test result:** 30 test messages before and after sorting. All 16 serious ones land in the first 17 places, whatever order they arrive in.
 - **How it decides:** follow one message through 8 steps, with the matched words, the reasons and the code. Type your own message to run the rules in your browser. Nothing you type leaves the page.
 - **Attack tests:** 50 attacks with and without defences, 12 later attacks, and the 4 that still get through.
 - **Limits:** where the AI was wrong, and what the results do not show.
