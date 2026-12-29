@@ -4,7 +4,7 @@ A tool for customer support teams. An AI reads every message a company receives 
 
 **Try it: https://chehakmiglani.github.io/omosa/**
 
-**The inbox (`index.html`).** Switch Omosa on and off and watch the same 7 messages change order. Open a message to see why it is in that place, edit the draft reply and approve it. Nothing is really sent.
+**The inbox (`index.html`).** Switch Omosa on and off and watch the same 7 messages change order. Open a message to see why it is in that place, edit the draft reply and approve it. Nothing is really sent. Below it, sliders estimate how much sooner the worst problems get read (scaled from the 30-message test), and six workplaces show what a quiet message can hide.
 
 **The test results (`tests.html`)**
 
