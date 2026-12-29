@@ -1,18 +1,22 @@
 # Omosa（重さ）
 
-A support inbox that weighs messages by the harm being done, not by how urgent they sound. Japanese and English.
+A support inbox that sorts messages by the real harm, not by the tone, so a politely worded emergency does not get buried. Japanese and English.
 
 **Try it: https://chehakmiglani.github.io/omosa/**
 
-Type a message and the needle of a shop scale moves. Send it, and it lands in the inbox as a weight: the bigger the weight, the greater the harm. Select a weight to answer it. Nothing you type leaves the page.
+- **Impact:** 30 test messages before and after sorting. All 16 serious ones land in the first 17 places, whatever order they arrive in.
+- **How it decides:** follow one message through 8 steps, with the matched words, the reasons and the code. Type your own message to run the rules in your browser. Nothing you type leaves the page.
+- **Attack tests:** 50 attacks with and without defences, 12 later attacks, and the 4 that still get through.
+- **Limits:** where the AI was wrong, and what the results do not show.
 
-- The needle is a damped spring in plain JavaScript. The rules pick the zone (low, normal, high, critical), and more signal words push it further inside that zone.
-- The rules for hiding personal data, detecting prompt injection and searching articles are JavaScript ports of the full app's Python rules.
-- The seven tickets in the inbox are made up. Their labels and drafts are recorded answers from `openai/gpt-oss-120b`; text in the other language is a translation, and the headings were shortened by hand.
-- Messages you write are weighed by the full app's keyword rules, not by an AI. On 20 new tickets these got both labels right for 5.
+## Where the data comes from
 
-The full app (FastAPI, PostgreSQL with pgvector, React) is built but not public. Its design, code excerpts and test results: https://chehakmiglani.github.io/ticket-triage/
+`evidence.json` is generated from the full app's test records and source files. The labels are recorded answers from `openai/gpt-oss-120b`. The attack tests used a stand-in model that obeys every attacker, so they measure the other defences. The messages, correct answers and attacks were written by an AI, and no real support team has used Omosa.
+
+What you type is judged by JavaScript ports of the full app's Python rules (`engine.js`, `sort.js`), not by an AI. On 20 new tickets these rules got both category and urgency right for 5.
+
+The full app (FastAPI, PostgreSQL with pgvector, React) is built but not public. Its design and test results: https://chehakmiglani.github.io/ticket-triage/
 
 Run it locally with `python -m http.server`, then open http://localhost:8000.
 
-Font: Zen Maru Gothic, SIL Open Font License (`fonts/maru/LICENSE`).
+Fonts: BIZ UDPGothic and IBM Plex Mono, SIL Open Font License (`fonts/omosa`).
