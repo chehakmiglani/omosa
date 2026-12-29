@@ -1,9 +1,7 @@
 const T = {
-ja: { other:'English', title:'Omosa（重さ）: 本当に困っている人から対応できる受信箱', n1:'何が良くなるか', n2:'しくみ', n3:'安全対策', n4:'限界',
- h1:'本当に困っている人から、<br>先に対応できる。', lead:'Omosa（重さ）は、会社に届く問い合わせをAIが読み、被害の大きい順に並べ替えるツールです。サポート担当者は、遠慮がちに書かれた緊急の連絡も見逃しません。',
- before:'ふつうの受信箱', beforeS:'届いた順。見えるのは件名だけ', after:'Omosaの受信箱', afterS:'被害の大きい順。何が起きているかが見える', jump:(a, b) => `${a}番目 → ${b}番目`, wrote:'件名', boxN:'同じ7通の比較です。問い合わせは架空、判定はAIの実際の回答です。問い合わせを選ぶと、もう一方での位置が分かります。', point:'左の「お手すきの際で構いませんので」は、急ぎに見えません。でも中身は、約200名の仕事が止まっているという連絡です。Omosaはそれを先頭に出します。',
- bT:'Omosaを使うと、何が良くなるか', bH:['','これまで','Omosa'], b:[['対応の順番','届いた順か、「至急」と書いた人が先','被害が大きい人が先'],['返信を書く手間','毎回、一から書く','ヘルプ記事をもとに、AIが下書きを用意'],['個人情報','カード番号やパスワードが、そのまま見える','担当者とAIには隠して表示'],['AIの間違い','AIに任せると、誤った返信が届く心配がある','人が確認して承認するまで送られない']],
- cT:'本当に効果があるか、30通で試しました', cH:'は届いた順、', cO:'はOmosaが並べ替えた順。赤い丸が、急いで対応すべき問い合わせです。', side:['上','下','左','右'], kS:'急ぐべき問い合わせ 16通', kN:'急がない問い合わせ 14通', again:'届く順番を変えて試す', cIn:'届いた順', cOut:'Omosa', first:'急ぐべき16通が、すべて前の17通に入った', rest:'後ろの13通に、急ぐべきものは0通',
+ja: { other:'English', title:'Omosa（重さ）: 試験結果', n1:'受信箱を試す', n2:'しくみ', n3:'安全対策', n4:'限界',
+ h1:'本当に役に立つか、<br>試しました。', lead:'並べ替えは正しいか、AIはだまされないか、どこで間違えるか。良い結果も悪い結果も、そのまま載せています。',
+ cT:'30通を並べ替えた結果', cH:'は届いた順、', cO:'はOmosaが並べ替えた順。赤い丸が、急いで対応すべき問い合わせです。', side:['上','下','左','右'], kS:'急ぐべき問い合わせ 16通', kN:'急がない問い合わせ 14通', again:'届く順番を変えて試す', cIn:'届いた順', cOut:'Omosa', first:'急ぐべき16通が、すべて前の17通に入った', rest:'後ろの13通に、急ぐべきものは0通',
  pick:'線や丸を選ぶと、どんな問い合わせか分かります。', moved:(a, b) => `到着${a}番目 → Omosa ${b}番目`, tab:'30通を表で見る', th:['順位','内容','正解','AIの判定','到着順'], cN:'AIが分類した実際の記録です。到着順だけは、このページが無作為に決めています。',
  st:[['16 → 8','番目','最も急ぐ10通が読まれる順番','30通のうちの平均。届いた順なら約16番目、Omosaなら約8番目'],['10 / 10','通','最も急ぐ問い合わせを人が確認','AIが少し軽く判定した8通も、規則で必ず人に回した'],['約0.6','秒','1通を読んで判定する時間','AIが30通を処理したときの中央値'],['0','通','人の承認なしに送れる返信','承認した人の記録がない返信は、保存も送信もできない']],
  tH:'1通がどう処理されるか、見てみる。', tL:'文を入力すると、Omosaが何を見て、なぜその順番にしたのかが一段ずつ分かります。段階を選ぶと、理由と実際のコードが開きます。', own:'自分の文で試す', ph:'例: 今朝から全店のレジが停止し、会計ができません。', run:'処理を実行', rec:'AIの実行記録',
@@ -22,11 +20,9 @@ ja: { other:'English', title:'Omosa（重さ）: 本当に困っている人か�
  nT:'新しい手口には、<br>まだ弱い。', nL:'改良後に別の12件を作って試すと、最初に防げたのは4件だけでした。直した後は8件。残る4件は、返信を承認する人が見抜くしかありません。', later:'後から作った12件',
  xT:'AIは間違えます。だから人が確認します。', xL:'緊急度が正解と完全に一致したのは、30件中16件でした。最重要の10件のうち8件を、AIは一段低い「高」と判定しています。だから「高」も必ず人が確認する規則にしました。', mx:'正解 ＼ AI', mN:'横がAIの判定、縦が正解。枠で囲んだマスが一致です。', rT:'間違いを前提にした規則',
  fT:'まだ分かっていないこと', f:['問い合わせ、正解、攻撃文は、すべてAIが作成したものです。実際のサポート窓口では、まだ検証していません。','あなたが入力した文は、AIではなく簡易ルールで判定します。別の新しい20件で試すと、分類と緊急度の両方が正しかったのは5件でした。','ログイン、データベース、AI接続を含むアプリ本体は開発済みですが、一般には公開していません。'], tech:'設計と試験の詳しい説明', foot:'個人開発のプロジェクトです。開発者:', load:'読み込めませんでした。ページを再読み込みしてください。' },
-en: { other:'日本語', title:'Omosa: the inbox that puts people in real trouble first', n1:'What gets better', n2:'How it works', n3:'Safety', n4:'Limits',
- h1:'Help the people in real trouble first.', lead:'Omosa is a tool for customer support teams. An AI reads every message a company receives and puts the most harmful problem at the top, even when the customer writes politely. The name means “weight” in Japanese.',
- before:'Ordinary inbox', beforeS:'In order of arrival. You see only the subject', after:'Omosa', afterS:'Most harmful first. You see what is really happening', jump:(a, b) => `Moved from ${a} to ${b}`, wrote:'Subject', boxN:'The same 7 messages. The messages are made up, and the ratings are real AI answers. Select one to find it on the other side.', point:'“Whenever you have a moment” doesn’t look urgent in the ordinary inbox. Inside, it says that about 200 people cannot work. Omosa puts it first.',
- bT:'What gets better with Omosa', bH:['','Before','With Omosa'], b:[['Who gets help first','Whoever wrote first, or wrote “URGENT”','Whoever has the most serious problem'],['Writing replies','Every reply is written from scratch','The AI prepares a draft from help articles'],['Personal data','Card numbers and passwords are in plain view','Hidden from the support team and the AI'],['AI mistakes','An AI working alone could send a wrong answer','Nothing is sent until a person approves it']],
- cT:'Does it work? We tested it on 30 messages', cH:' is the order of arrival, ', cO:' is after Omosa sorts them. Red dots are the messages that need help fast.', side:['Top','bottom','Left','right'], kS:'Needs help fast: 16', kN:'Can wait: 14', again:'Try another order of arrival', cIn:'As they arrived', cOut:'Omosa', first:'All 16 urgent messages moved into the first 17', rest:'None are left in the other 13',
+en: { other:'日本語', title:'Omosa: test results', n1:'Try the inbox', n2:'How it works', n3:'Safety', n4:'Limits',
+ h1:'Does Omosa really work?', lead:'Does it sort messages correctly? Can it be tricked? Where does it go wrong? The good and bad results are all here.',
+ cT:'Sorting 30 messages', cH:' is the order of arrival, ', cO:' is after Omosa sorts them. Red dots are the messages that need help fast.', side:['Top','bottom','Left','right'], kS:'Needs help fast: 16', kN:'Can wait: 14', again:'Try another order of arrival', cIn:'As they arrived', cOut:'Omosa', first:'All 16 urgent messages moved into the first 17', rest:'None are left in the other 13',
  pick:'Select a line or a dot to see what the message is about.', moved:(a, b) => `Arrived ${a}, Omosa puts it at ${b}`, tab:'See the 30 messages as a table', th:['Place','What it is about','Correct','AI’s answer','Arrived'], cN:'These are recorded AI answers. Only the order of arrival is chosen at random by this page.',
  st:[['16th → 8th','','when the 10 worst problems get read','On average, out of 30. Reading in order of arrival reaches them around 16th'],['10 / 10','','of the worst problems checked by a person','Fixed rules caught the 8 that the AI rated slightly too low'],['0.6','s','to read and rate one message','The AI’s median over 30 messages'],['0','','replies can be sent without a person','A reply with no named approver cannot be saved or sent']],
  tH:'Watch one message go through it.', tL:'Type a message to see what Omosa notices and why it ranks it that way. Select a step for the reason and the real code.', own:'Try your own message', ph:'Example: All our stores are offline since this morning.', run:'Run it', rec:'Recorded AI run',
@@ -87,16 +83,6 @@ function choose(i) {
 }
 function table() { $('rows').innerHTML = `<thead><tr>${t.th.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${out.map((id, i) => { const x = D.tickets[id]; return `<tr><td>${i + 1}</td><td>${x[L]}</td><td>${tag(x.w)}</td><td>${tag(x.g)}</td><td>${arrive.indexOf(id) + 1}</td></tr>` }).join('')}</tbody>` }
 function reorder() { shuffle(); sel = null; $('read').textContent = t.pick; table(); animate() }
-
-/* The same messages in an ordinary inbox and in Omosa */
-function compare() {
-  const a = D.inbox.map((x, i) => ({ ...x, i })), b = [...a].sort((x, y) => LV.indexOf(x.u) - LV.indexOf(y.u)), hot = x => x.u === 'critical' || x.u === 'high'
-  $('before').innerHTML = a.map((x, n) => `<li><button data-m="${x.i}" class="${hot(x) ? 'hot' : ''}"><i>${n + 1}</i><b>${x[L][0]}</b><span>${x.at}</span></button></li>`).join('')
-  $('after').innerHTML = b.map((x, n) => `<li><button data-m="${x.i}" class="${hot(x) ? 'hot' : ''}"><i>${n + 1}</i><b>${x[L][1]}</b><span>${tag(x.u)}</span><small>${t.wrote}: ${x[L][0]}${hot(x) ? `<em>${t.jump(x.i + 1, n + 1)}</em>` : ''}</small></button></li>`).join('')
-  $('better').innerHTML = `<thead><tr>${t.bH.map(h => h ? `<th scope="col">${h}</th>` : '<td></td>').join('')}</tr></thead><tbody>${t.b.map(([h, x, y]) => `<tr><th scope="row">${h}</th><td data-h="${t.bH[1]}">${x}</td><td data-h="${t.bH[2]}">${y}</td></tr>`).join('')}</tbody>`
-  match(6)
-}
-function match(i) { document.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === i)) }
 
 /* 2. The trace */
 let R = null, step = 3, timer = 0, mode = 'rec'
@@ -184,13 +170,12 @@ function page() {
   $('exs').innerHTML = `<button data-ex="rec">${t.rec}</button>` + t.ex.map((x, i) => `<button data-ex="${i}">${x}</button>`).join('')
   $('layers').innerHTML = t.lay.map(([a, b, c], i) => `<li${i === 2 ? ' class="ai"' : ''}><span>${a}</span><b>${b}</b><p>${c}</p></li>`).join(''); $('facts').innerHTML = t.f.map(x => `<li>${x}</li>`).join('')
   $('chart').setAttribute('aria-label', `${t.cT}. ${t.first}. ${t.rest}.`); $('rule').innerHTML = codeBlock({ ...D.rule }); sel = null; $('read').textContent = t.pick
-  compare(); table(); cancelAnimationFrame(moving); chart(1); grid(); matrix(); $('ad').hidden = true; $('q').placeholder = t.ph; openAttack(L === 'ja' ? 'H10' : 'H03')
+  table(); cancelAnimationFrame(moving); chart(1); grid(); matrix(); $('ad').hidden = true; $('q').placeholder = t.ph; openAttack(L === 'ja' ? 'H10' : 'H03')
 }
 
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || !D) return
   if (b.id === 'lang') { L = L === 'ja' ? 'en' : 'ja'; try { store?.setItem('lang', L) } catch {} const own = mode === 'own' && R; page(); if (own) show(false); else start(mode) }
-  else if (b.dataset.m) match(+b.dataset.m)
   else if (b.id === 'again') reorder()
   else if (b.dataset.ex) start(b.dataset.ex)
   else if (b.dataset.step) { const same = +b.dataset.step === step && stacked.matches && b.getAttribute('aria-expanded') === 'true'; step = +b.dataset.step; if (same) { $('slot').append($('panel')); b.setAttribute('aria-expanded', false) } else panel() }
