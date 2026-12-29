@@ -190,7 +190,7 @@ document.addEventListener('keydown', e => { const b = e.target.closest?.('[data-
 narrow.addEventListener('change', () => { if (D) { page(); if (R) panel() } }); stacked.addEventListener('change', () => { if (R) panel() })
 
 document.documentElement.lang = L; document.querySelectorAll('[data-t]').forEach(e => { e.innerHTML = t[e.dataset.t] })
-Promise.all(['evidence.json', 'engine.json'].map(f => fetch(f).then(r => { if (!r.ok) throw 0; return r.json() }))).then(([d, e]) => {
+Promise.all(['evidence.json?v=2', 'engine.json'].map(f => fetch(f).then(r => { if (!r.ok) throw 0; return r.json() }))).then(([d, e]) => {
   D = d; ART = e.articles; X = createEngine(e); Q = createSorter(X, e); shuffle(); page(); start('rec')
   if (!calm.matches) { chart(0); const io = new IntersectionObserver(en => { if (en.some(x => x.isIntersecting)) { io.disconnect(); animate() } }, { threshold:.35 }); io.observe($('chart')) }
 }).catch(() => { $('err').textContent = $('read').textContent = t.load })

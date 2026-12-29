@@ -63,7 +63,7 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => { if (e.target.id === 'reply') { touched = true; text[key()] = e.target.value; $('send').disabled = !e.target.value.trim() } })
 document.addEventListener('submit', e => { e.preventDefault(); if (!$('reply').value.trim()) return; sent.add(pick); list(); mail(); $('mail').querySelector('.done button').focus({ preventScroll:true }) })
 page()
-fetch('inbox.json').then(r => { if (!r.ok) throw 0; return r.json() }).then(d => {
+fetch('inbox.json?v=2').then(r => { if (!r.ok) throw 0; return r.json() }).then(d => {
   D = d; ON = calm.matches; view()
   // Show the ordinary inbox first, then switch Omosa on once, unless the visitor has already started.
   if (!ON) { const io = new IntersectionObserver(en => { if (en.some(x => x.isIntersecting)) { io.disconnect(); setTimeout(() => { if (!touched) flip(true) }, 1900) } }, { threshold:.2 }); io.observe($('app')) }
