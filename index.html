@@ -129,7 +129,7 @@ function wall(fresh) {
 const N = { at:-120, v:0, to:-120, t:0 }
 function draw() { $('needle').setAttribute('transform', `rotate(${N.at.toFixed(2)} 300 330)`); $('tray').setAttribute('transform', `translate(0 ${(Math.max(0, N.at + 120) / 240 * 20).toFixed(1)})`) }
 function tick(now) {
-  let dt = Math.min(.05, (now - N.t) / 1000); N.t = now
+  let dt = Math.min(2, Math.max(0, now - N.t) / 1000); N.t = now
   for (; dt > 0; dt -= .008) { const h = Math.min(dt, .008); N.v += ((N.to - N.at) * 95 - N.v * 9) * h; N.at += N.v * h; if (N.at < -122 || N.at > 122) { N.at = Math.max(-122, Math.min(122, N.at)); N.v *= -.3 } }
   if (Math.abs(N.v) < .4 && Math.abs(N.to - N.at) < .1) { N.at = N.to; N.v = 0; N.on = false } else requestAnimationFrame(tick)
   draw()
